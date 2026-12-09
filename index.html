@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidate Week 2026–27 · Volunteer Sign-Up · NYU Abu Dhabi</title>
+<style>
+  :root{
+    --violet:#57068c; --violet-dark:#3d0563; --violet-mid:#7b2cb3; --violet-light:#eee3f7; --violet-tint:#f7f2fb;
+    --ink:#1f1530; --muted:#6b6178; --line:#e4dcec; --bg:#faf8fc; --white:#fff;
+    --green:#1f8a4c; --green-bg:#e5f5ec; --amber:#a86300; --amber-bg:#fff3dc; --red:#b3261e; --red-bg:#fbe9e7;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+  button{font:inherit;cursor:pointer}
+  input,select{font:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{background:linear-gradient(135deg,var(--violet-dark),var(--violet) 55%,var(--violet-mid));color:#fff;padding:34px 0 70px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.06)}
+  header::before{content:"";position:absolute;right:120px;bottom:-160px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.05)}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600}
+  h1{font-size:40px;margin:6px 0 8px;letter-spacing:-.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;opacity:.95}
+  .meta span{display:flex;align-items:center;gap:6px}
+  .intro{max-width:620px;margin-top:14px;opacity:.9;font-size:15px}
+
+  /* Tabs */
+  .tabs{display:flex;gap:6px;background:var(--white);border-radius:var(--radius);padding:6px;box-shadow:0 6px 24px rgba(61,5,99,.12);margin-top:-36px;position:relative;z-index:2}
+  .tab{flex:1;border:0;background:transparent;padding:12px 10px;border-radius:10px;font-weight:600;color:var(--muted)}
+  .tab.active{background:var(--violet);color:#fff}
+  .tab:not(.active):hover{background:var(--violet-tint);color:var(--violet)}
+
+  .banner{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:var(--amber-bg);color:#6b4100;font-size:14px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:22px 0 6px;font-size:13px;color:var(--muted)}
+
+  /* Shift cards */
+  .shift{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:12px 0;display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;transition:box-shadow .15s}
+  .shift:hover{box-shadow:0 4px 18px rgba(61,5,99,.08)}
+  .time{font-weight:700;color:var(--violet);font-size:15px}
+  .time small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:2px}
+  .role{font-size:18px;font-weight:700;margin:0 0 3px}
+  .loc{color:var(--muted);font-size:14px}
+  .bar{height:7px;background:var(--violet-light);border-radius:99px;overflow:hidden;margin-top:10px;max-width:320px}
+  .bar i{display:block;height:100%;background:var(--violet);border-radius:99px}
+  .counts{font-size:13px;color:var(--muted);margin-top:6px}
+  .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:150px}
+
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+  .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .chip.open{background:var(--green-bg);color:var(--green)}
+  .chip.wait{background:var(--amber-bg);color:var(--amber)}
+  .chip.closed{background:var(--red-bg);color:var(--red)}
+  .chip.pending{background:var(--violet-light);color:var(--violet)}
+  .chip.approved{background:var(--green-bg);color:var(--green)}
+  .chip.denied{background:var(--red-bg);color:var(--red)}
+  .chip.waitlist{background:var(--amber-bg);color:var(--amber)}
+
+  .btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--violet);color:#fff}
+  .btn:hover{background:var(--violet-dark)}
+  .btn.ghost{background:var(--white);color:var(--violet);border:1.5px solid var(--violet)}
+  .btn.ghost:hover{background:var(--violet-tint)}
+  .btn.warn{background:var(--amber)}
+  .btn.small{padding:6px 10px;font-size:13px;border-radius:8px}
+  .btn.ok{background:var(--green)}
+  .btn.no{background:var(--red)}
+  .btn:disabled{background:#cfc6d8;color:#fff;cursor:not-allowed;border-color:#cfc6d8}
+
+  /* Panels */
+  .panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:22px 0}
+  .panel h2{margin:0 0 6px;font-size:22px}
+  .panel p.sub{margin:0 0 16px;color:var(--muted);font-size:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:180px}
+  .field label{font-size:13px;font-weight:600;color:var(--muted)}
+  .field input,.field select{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px var(--violet-light)}
+
+  .mine{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+  .mine:first-child{border-top:0}
+
+  /* Admin */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 18px}
+  .stat{background:var(--violet-tint);border-radius:12px;padding:12px 14px}
+  .stat b{display:block;font-size:24px;color:var(--violet)}
+  .stat span{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .ashift{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+  .ahead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:var(--violet-tint);flex-wrap:wrap}
+  .ahead .role{font-size:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{padding:9px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:middle}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#fff}
+  td.actions{text-align:right;white-space:nowrap}
+  td.actions .btn{margin-left:4px}
+  .empty{padding:14px;color:var(--muted);font-size:14px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+
+  /* Modal */
+  .overlay{position:fixed;inset:0;background:rgba(31,21,48,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .overlay.show{display:flex}
+  .modal{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .modal h3{margin:0 0 4px;font-size:20px}
+  .modal .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .modal .field{margin-bottom:12px}
+  .modal .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+  .note{font-size:13px;padding:10px 12px;border-radius:10px;margin-bottom:12px}
+  .note.wait{background:var(--amber-bg);color:#6b4100}
+  .err{color:var(--red);font-size:13px;min-height:18px;margin:4px 0}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:60;max-width:90vw}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 40px}
+  .hidden{display:none !important}
+
+  @media (max-width:720px){
+    h1{font-size:30px}
+    .shift{grid-template-columns:1fr;gap:10px}
+    .right{align-items:flex-start;flex-direction:row;justify-content:space-between;min-width:0}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    td,th{padding:8px}
+    td.actions{white-space:normal}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">NYU Abu Dhabi · Volunteers · CW1</div>
+    <h1>Candidate Week 2026–27</h1>
+    <div class="meta">
+      <span>📅 Saturday, 12 December 2026</span>
+      <span>👤 Organiser: Hanan Abed</span>
+    </div>
+    <p class="intro">Pick a shift below. When a shift is full you can join its waitlist (up to 5 people) — if a spot opens, the first person on the waitlist moves up automatically. Every sign-up is confirmed by an admin.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs">
+    <button class="tab active" data-view="shifts">Shifts</button>
+    <button class="tab" data-view="mine">My shifts</button>
+    <button class="tab" data-view="admin">Admin</button>
+  </nav>
+
+  <div id="demoBanner" class="banner hidden">
+    <b>Demo mode:</b> sign-ups are only saved in this browser. Add your Firebase settings at the top of the script (see README) so everyone shares the same sheet.
+  </div>
+
+  <!-- Shifts view -->
+  <section id="view-shifts">
+    <div class="legend">
+      <span class="chip open">Open</span>
+      <span class="chip wait">Waitlist</span>
+      <span class="chip closed">Closed</span>
+    </div>
+    <div id="shiftList"><p class="empty">Loading shifts…</p></div>
+  </section>
+
+  <!-- My shifts view -->
+  <section id="view-mine" class="hidden">
+    <div class="panel">
+      <h2>My shifts</h2>
+      <p class="sub">Enter the NYU email you signed up with. To change or drop a shift, contact the organiser — only admins can change shifts.</p>
+      <div class="row">
+        <div class="field"><label for="mineEmail">NYU email</label><input id="mineEmail" type="email" placeholder="netid@nyu.edu"></div>
+        <div style="display:flex;align-items:flex-end"><button class="btn" id="mineBtn">Look up</button></div>
+      </div>
+      <div id="mineList" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- Admin view -->
+  <section id="view-admin" class="hidden">
+    <div class="panel" id="adminLogin">
+      <h2>Admin</h2>
+      <p class="sub">Enter the admin code to approve, deny and change shifts.</p>
+      <div class="row">
+        <div class="field"><label for="adminCode">Admin code</label><input id="adminCode" type="password" inputmode="numeric" placeholder="••••"></div>
+        <div style="display:flex;align-items:flex-end"><button class="btn" id="adminBtn">Unlock</button></div>
+      </div>
+      <div class="err" id="adminErr"></div>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h2>Admin dashboard</h2>
+          <div class="toolbar">
+            <button class="btn small ghost" id="addShiftBtn">+ Add shift</button>
+            <button class="btn small ghost" id="exportBtn">Export CSV</button>
+            <button class="btn small ghost" id="logoutBtn">Lock</button>
+          </div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div id="adminList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Candidate Week 2026–27 Volunteer Sign-Up · NYU Abu Dhabi</footer>
+
+<!-- Sign-up modal -->
+<div class="overlay" id="signupModal">
+  <div class="modal">
+    <h3 id="suTitle">Sign up</h3>
+    <p class="sub" id="suSub"></p>
+    <div id="suNote"></div>
+    <div class="field"><label for="suName">Full name</label><input id="suName" placeholder="First Last"></div>
+    <div class="field"><label for="suEmail">NYU email</label><input id="suEmail" type="email" placeholder="netid@nyu.edu"></div>
+    <div class="err" id="suErr"></div>
+    <div class="actions">
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn" id="suGo">Sign up</button>
+    </div>
+  </div>
+</div>
+
+<!-- Shift edit modal (admin) -->
+<div class="overlay" id="editModal">
+  <div class="modal">
+    <h3 id="edTitle">Edit shift</h3>
+    <p class="sub">Changes show up for everyone straight away.</p>
+    <div class="field"><label>Role</label><input id="edRole"></div>
+    <div class="field"><label>Location</label><input id="edLoc"></div>
+    <div class="row">
+      <div class="field"><label>Date</label><input id="edDate" type="date"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Start</label><input id="edStart" type="time"></div>
+      <div class="field"><label>End</label><input id="edEnd" type="time"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Spots</label><input id="edCap" type="number" min="1"></div>
+      <div class="field"><label>Waitlist size</label><input id="edWait" type="number" min="0"></div>
+    </div>
+    <div class="field"><label>Sign-ups</label>
+      <select id="edClosed"><option value="no">Open (automatic)</option><option value="yes">Closed by admin</option></select>
+    </div>
+    <div class="err" id="edErr"></div>
+    <div class="actions">
+      <button class="btn no hidden" id="edDelete" style="margin-right:auto">Delete shift</button>
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn" id="edSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Move modal (admin) -->
+<div class="overlay" id="moveModal">
+  <div class="modal">
+    <h3>Move volunteer</h3>
+    <p class="sub" id="mvSub"></p>
+    <div class="field"><label>New shift</label><select id="mvTo"></select></div>
+    <div class="err" id="mvErr"></div>
+    <div class="actions">
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn" id="mvGo">Move</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* =====================================================================
+   SETTINGS
+   1) Paste your Firebase web config below (Firebase console → Project
+      settings → Your apps → Web app → "firebaseConfig").
+   2) Leave it as null to run in demo mode (saves only in this browser).
+   ===================================================================== */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAglfsTZXjCFTGWz_UoaMDiYXUAK1eGZ9U",
+  authDomain: "candidate-week.firebaseapp.com",
+  projectId: "candidate-week",
+  storageBucket: "candidate-week.firebasestorage.app",
+  messagingSenderId: "162812272353",
+  appId: "1:162812272353:web:b45ba44deb5984299161a0"
+};
+/* Example:
+const FIREBASE_CONFIG = {
+  apiKey: "AIza...",
+  authDomain: "cw-signup.firebaseapp.com",
+  projectId: "cw-signup",
+  storageBucket: "cw-signup.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abc123"
+};
+*/
+
+// SHA-256 of the admin code (the code itself is not written in this file).
+const ADMIN_HASH = "d8c59a18c8cf6a6a6916bcf42b46625908e30bb83d52070c18664911efcd19e3";
+const EMAIL_DOMAIN = "nyu.edu";
+const DEFAULT_WAITLIST = 5;
+
+const DEFAULT_SHIFTS = [
+  { id:"s1", order:1, date:"2026-12-12", start:"08:00", end:"08:45", location:"A6, Welcome Center, C2", role:"Morning Greeting", capacity:13 },
+  { id:"s2", order:2, date:"2026-12-12", start:"09:35", end:"11:00", location:"West Forum", role:"Mic Runners", capacity:2 },
+  { id:"s3", order:3, date:"2026-12-12", start:"13:15", end:"14:00", location:"Outside of A5", role:"Wayfinding", capacity:2 },
+  { id:"s4", order:4, date:"2026-12-12", start:"14:00", end:"15:15", location:"A2, A3, A4", role:"Wayfinding/Floaters", capacity:3 },
+  { id:"s5", order:5, date:"2026-12-12", start:"14:15", end:"15:45", location:"A5", role:"Interview support: Round 1", capacity:6 },
+  { id:"s6", order:6, date:"2026-12-12", start:"15:30", end:"17:00", location:"A5", role:"Interview support: Round 1", capacity:6 },
+  { id:"s7", order:7, date:"2026-12-12", start:"16:00", end:"17:15", location:"A2, A3, A4", role:"Wayfinding/Floaters", capacity:3 },
+  { id:"s8", order:8, date:"2026-12-12", start:"19:00", end:"19:30", location:"C2, W010", role:"Luggage Room/Checkout", capacity:2 },
+].map(s => ({ ...s, waitlistMax: DEFAULT_WAITLIST, closed: false, signups: [] }));
+
+/* ======================= Storage layer ======================= */
+// Both backends expose: subscribe(cb), update(ids, fn), remove(id)
+// update() reads the listed shifts, passes {id: shift} to fn, and writes
+// back whatever fn returns, atomically (a transaction on Firebase).
+
+function memorySafeStorage(){
+  let mem = {};
+  try { localStorage.setItem("__t","1"); localStorage.removeItem("__t"); return localStorage; }
+  catch { return { getItem:k=>mem[k]??null, setItem:(k,v)=>{mem[k]=String(v)}, removeItem:k=>{delete mem[k]} }; }
+}
+
+function localBackend(){
+  const KEY = "candidate-week-2026-signup";
+  const ls = memorySafeStorage();
+  let listeners = [];
+  const read = () => { try { return JSON.parse(ls.getItem(KEY)) } catch { return null } };
+  const write = (data) => { ls.setItem(KEY, JSON.stringify(data)); listeners.forEach(cb => cb(Object.values(data))); };
+  if (!read()) { const init = {}; DEFAULT_SHIFTS.forEach(s => init[s.id] = structuredClone(s)); ls.setItem(KEY, JSON.stringify(init)); }
+  window.addEventListener("storage", e => { if (e.key === KEY) listeners.forEach(cb => cb(Object.values(read()||{}))); });
+  return {
+    subscribe(cb){ listeners.push(cb); cb(Object.values(read())); },
+    async update(ids, fn){
+      const all = read(); const subset = {};
+      ids.forEach(id => { if (!all[id] && !fn.allowCreate) throw new Error("Shift not found"); subset[id] = all[id] ? structuredClone(all[id]) : null; });
+      const out = fn(subset);
+      Object.entries(out).forEach(([id, s]) => { all[id] = s; });
+      write(all);
+    },
+    async remove(id){ const all = read(); delete all[id]; write(all); }
+  };
+}
+
+async function firebaseBackend(config){
+  const V = "10.12.2";
+  const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const fs = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  const app = initializeApp(config);
+  const db = fs.getFirestore(app);
+  const col = fs.collection(db, "shifts");
+  // Seed the CW1 shifts the first time (fixed ids, so this is safe to repeat).
+  const snap = await fs.getDocs(col);
+  if (snap.empty) {
+    await Promise.all(DEFAULT_SHIFTS.map(s => fs.setDoc(fs.doc(db, "shifts", s.id), s)));
+  }
+  return {
+    subscribe(cb){ fs.onSnapshot(col, qs => cb(qs.docs.map(d => ({ ...d.data(), id: d.id })))); },
+    async update(ids, fn){
+      await fs.runTransaction(db, async tx => {
+        const subset = {};
+        for (const id of ids) {
+          const ref = fs.doc(db, "shifts", id);
+          const d = await tx.get(ref);
+          if (!d.exists() && !fn.allowCreate) throw new Error("Shift not found");
+          subset[id] = d.exists() ? { ...d.data(), id } : null;
+        }
+        const out = fn(subset);
+        Object.entries(out).forEach(([id, s]) => tx.set(fs.doc(db, "shifts", id), s));
+      });
+    },
+    async remove(id){ await fs.deleteDoc(fs.doc(db, "shifts", id)); }
+  };
+}
+
+/* ======================= Helpers ======================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const fmt = t => { let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12; return `${h}:${String(m).padStart(2,"0")}${ap}`; };
+const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" });
+const ACTIVE = ["pending", "approved"];
+const LABEL = { pending:"Awaiting approval", approved:"Approved", denied:"Denied", waitlist:"Waitlist" };
+
+function info(s){
+  const active = s.signups.filter(x => ACTIVE.includes(x.status));
+  const wait = s.signups.filter(x => x.status === "waitlist").sort((a,b) => a.ts - b.ts);
+  const left = Math.max(0, s.capacity - active.length);
+  let state = "open";
+  if (s.closed) state = "closed";
+  else if (left === 0) state = wait.length < (s.waitlistMax ?? DEFAULT_WAITLIST) ? "wait" : "closed";
+  return { active, wait, left, state };
+}
+
+// Albert-style: when a spot frees up, the first person on the waitlist moves up.
+function promote(s){
+  let { active, wait } = info(s);
+  let n = active.length;
+  for (const w of wait) { if (n >= s.capacity) break; w.status = "pending"; w.promoted = true; n++; }
+  return s;
+}
+
+function sortShifts(list){ return [...list].sort((a,b) => (a.date + a.start).localeCompare(b.date + b.start) || (a.order||0) - (b.order||0)); }
+
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 3200); }
+function open(id){ $(id).classList.add("show"); }
+function close(el){ el.closest(".overlay").classList.remove("show"); }
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => close(b));
+document.querySelectorAll(".overlay").forEach(o => o.addEventListener("click", e => { if (e.target === o) o.classList.remove("show"); }));
+
+/* ======================= State ======================= */
+let store, shifts = [];
+let isAdmin = false;
+try { isAdmin = sessionStorage.getItem("cw-admin") === "1"; } catch { isAdmin = false; }
+
+/* ======================= Public view ======================= */
+function renderShifts(){
+  const list = sortShifts(shifts);
+  if (!list.length) { $("#shiftList").innerHTML = `<p class="empty">No shifts yet.</p>`; return; }
+  $("#shiftList").innerHTML = list.map(s => {
+    const { active, wait, left, state } = info(s);
+    const pct = Math.min(100, Math.round(active.length / s.capacity * 100));
+    const wmax = s.waitlistMax ?? DEFAULT_WAITLIST;
+    const chip = state === "open" ? `<span class="chip open">Open · ${left} left</span>`
+               : state === "wait" ? `<span class="chip wait">Waitlist · ${wait.length}/${wmax}</span>`
+               : `<span class="chip closed">Closed</span>`;
+    const btn = state === "open" ? `<button class="btn" data-signup="${s.id}">Sign up</button>`
+              : state === "wait" ? `<button class="btn warn" data-signup="${s.id}">Join waitlist</button>`
+              : `<button class="btn" disabled>Full</button>`;
+    return `<article class="shift">
+      <div class="time">${fmt(s.start)} – ${fmt(s.end)}<small>${fmtDate(s.date)}</small></div>
+      <div>
+        <p class="role">${esc(s.role)}</p>
+        <div class="loc">📍 ${esc(s.location)}</div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="counts">${active.length} of ${s.capacity} spots filled${wait.length ? ` · ${wait.length} on waitlist` : ""}</div>
+      </div>
+      <div class="right">${chip}${btn}</div>
+    </article>`;
+  }).join("");
+  document.querySelectorAll("[data-signup]").forEach(b => b.onclick = () => openSignup(b.dataset.signup));
+}
+
+let signupFor = null;
+function openSignup(id){
+  const s = shifts.find(x => x.id === id); if (!s) return;
+  signupFor = id;
+  const { state } = info(s);
+  $("#suTitle").textContent = state === "wait" ? "Join the waitlist" : "Sign up";
+  $("#suSub").textContent = `${s.role} · ${fmt(s.start)}–${fmt(s.end)} · ${s.location}`;
+  $("#suNote").innerHTML = state === "wait"
+    ? `<div class="note wait">This shift is full. You'll be added to the waitlist and moved up automatically if a spot opens.</div>` : "";
+  $("#suGo").textContent = state === "wait" ? "Join waitlist" : "Sign up";
+  $("#suErr").textContent = "";
+  try { $("#suName").value = localStorage.getItem("cw-name") || ""; $("#suEmail").value = localStorage.getItem("cw-email") || ""; } catch {}
+  open("#signupModal");
+  setTimeout(() => ($("#suName").value ? $("#suEmail") : $("#suName")).focus(), 50);
+}
+
+$("#suGo").onclick = async () => {
+  const name = $("#suName").value.trim().replace(/\s+/g, " ");
+  const email = $("#suEmail").value.trim().toLowerCase();
+  const err = $("#suErr"); err.textContent = "";
+  if (name.length < 2) return err.textContent = "Please enter your full name.";
+  if (!new RegExp(`^[^@\\s]+@${EMAIL_DOMAIN.replace(".", "\\.")}$`).test(email)) return err.textContent = `Please use your @${EMAIL_DOMAIN} email.`;
+
+  // Time-clash check (like Albert): can't hold two overlapping shifts.
+  const target = shifts.find(x => x.id === signupFor);
+  const clash = shifts.find(o => o.id !== target.id && o.date === target.date &&
+    o.signups.some(x => x.email === email && x.status !== "denied") &&
+    toMin(o.start) < toMin(target.end) && toMin(target.start) < toMin(o.end));
+  if (clash) return err.textContent = `This overlaps with your ${clash.role} shift (${fmt(clash.start)}–${fmt(clash.end)}).`;
+
+  $("#suGo").disabled = true;
+  let result;
+  try {
+    await store.update([signupFor], m => {
+      const s = m[signupFor];
+      if (s.signups.some(x => x.email === email && x.status !== "denied")) throw new Error("You're already signed up for this shift.");
+      const { state } = info(s);
+      if (state === "closed") throw new Error("Sorry — this shift and its waitlist are now full.");
+      result = state === "open" ? "pending" : "waitlist";
+      s.signups.push({ id: uid(), name, email, status: result, ts: Date.now() });
+      return m;
+    });
+    try { localStorage.setItem("cw-name", name); localStorage.setItem("cw-email", email); } catch {}
+    close($("#suGo"));
+    toast(result === "pending" ? "Signed up! An admin will approve your shift." : "You're on the waitlist. You'll move up if a spot opens.");
+  } catch (e) { err.textContent = e.message || "Something went wrong. Try again."; }
+  $("#suGo").disabled = false;
+};
+
+/* ======================= My shifts ======================= */
+function renderMine(){
+  const email = $("#mineEmail").value.trim().toLowerCase();
+  if (!email) { $("#mineList").innerHTML = ""; return; }
+  const mine = [];
+  sortShifts(shifts).forEach(s => {
+    const wait = info(s).wait;
+    s.signups.filter(x => x.email === email).forEach(x => mine.push({ s, x, pos: wait.findIndex(w => w.id === x.id) + 1 }));
+  });
+  $("#mineList").innerHTML = mine.length ? mine.map(({ s, x, pos }) => `
+    <div class="mine">
+      <div><b>${esc(s.role)}</b><div class="loc">${fmtDate(s.date)} · ${fmt(s.start)}–${fmt(s.end)} · ${esc(s.location)}</div></div>
+      <span class="chip ${x.status}">${LABEL[x.status]}${x.status === "waitlist" ? ` #${pos}` : ""}</span>
+    </div>`).join("") : `<p class="empty">No sign-ups found for ${esc(email)}.</p>`;
+}
+$("#mineBtn").onclick = renderMine;
+$("#mineEmail").addEventListener("keydown", e => { if (e.key === "Enter") renderMine(); });
+
+/* ======================= Admin ======================= */
+async function sha256(t){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join(""); }
+
+$("#adminBtn").onclick = async () => {
+  if (await sha256($("#adminCode").value.trim()) === ADMIN_HASH) {
+    isAdmin = true; try { sessionStorage.setItem("cw-admin","1"); } catch {}
+    $("#adminCode").value = ""; $("#adminErr").textContent = ""; renderAdmin(); toast("Admin unlocked");
+  } else $("#adminErr").textContent = "Wrong code.";
+};
+$("#adminCode").addEventListener("keydown", e => { if (e.key === "Enter") $("#adminBtn").click(); });
+$("#logoutBtn").onclick = () => { isAdmin = false; try { sessionStorage.removeItem("cw-admin"); } catch {} renderAdmin(); };
+
+function renderAdmin(){
+  $("#adminLogin").classList.toggle("hidden", isAdmin);
+  $("#adminPanel").classList.toggle("hidden", !isAdmin);
+  if (!isAdmin) return;
+  const all = shifts.flatMap(s => s.signups);
+  const totalCap = shifts.reduce((n, s) => n + Number(s.capacity), 0);
+  const c = st => all.filter(x => x.status === st).length;
+  $("#stats").innerHTML = `
+    <div class="stat"><b>${c("pending")}</b><span>To approve</span></div>
+    <div class="stat"><b>${c("approved")}/${totalCap}</b><span>Approved</span></div>
+    <div class="stat"><b>${c("waitlist")}</b><span>Waitlisted</span></div>
+    <div class="stat"><b>${c("denied")}</b><span>Denied</span></div>`;
+
+  $("#adminList").innerHTML = sortShifts(shifts).map(s => {
+    const { active, wait, state } = info(s);
+    const order = { pending:0, approved:1, waitlist:2, denied:3 };
+    const rows = [...s.signups].sort((a,b) => order[a.status] - order[b.status] || a.ts - b.ts).map(x => {
+      const pos = x.status === "waitlist" ? ` #${wait.findIndex(w => w.id === x.id) + 1}` : "";
+      const acts = [
+        x.status !== "approved" && x.status !== "waitlist" ? `<button class="btn small ok" data-act="approve" data-s="${s.id}" data-x="${x.id}">Approve</button>` : "",
+        x.status === "waitlist" ? `<button class="btn small ok" data-act="approve" data-s="${s.id}" data-x="${x.id}" title="Approve even though it goes over the spot count">Approve anyway</button>` : "",
+        x.status !== "denied" ? `<button class="btn small no" data-act="deny" data-s="${s.id}" data-x="${x.id}">Deny</button>` : "",
+        `<button class="btn small ghost" data-act="move" data-s="${s.id}" data-x="${x.id}">Move</button>`,
+        `<button class="btn small ghost" data-act="remove" data-s="${s.id}" data-x="${x.id}">Remove</button>`,
+      ].join("");
+      return `<tr><td><b>${esc(x.name)}</b><div class="loc">${esc(x.email)}</div></td>
+        <td><span class="chip ${x.status}">${LABEL[x.status]}${pos}</span></td>
+        <td class="actions">${acts}</td></tr>`;
+    }).join("");
+    const chip = state === "open" ? `<span class="chip open">Open</span>` : state === "wait" ? `<span class="chip wait">Waitlist</span>` : `<span class="chip closed">Closed</span>`;
+    return `<div class="ashift">
+      <div class="ahead">
+        <div><span class="role">${esc(s.role)}</span> ${chip}
+          <div class="loc">${fmtDate(s.date)} · ${fmt(s.start)}–${fmt(s.end)} · ${esc(s.location)} · ${active.length}/${s.capacity} spots · ${wait.length}/${s.waitlistMax ?? DEFAULT_WAITLIST} waitlist</div></div>
+        <button class="btn small ghost" data-edit="${s.id}">Edit shift</button>
+      </div>
+      ${rows ? `<table><thead><tr><th>Volunteer</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : `<div class="empty">No sign-ups yet.</div>`}
+    </div>`;
+  }).join("");
+
+  document.querySelectorAll("[data-act]").forEach(b => b.onclick = () => adminAct(b.dataset.act, b.dataset.s, b.dataset.x));
+  document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openEdit(b.dataset.edit));
+}
+
+async function adminAct(act, sid, xid){
+  if (!isAdmin) return;
+  if (act === "move") return openMove(sid, xid);
+  if (act === "remove" && !confirm("Remove this person from the shift completely?")) return;
+  try {
+    await store.update([sid], m => {
+      const s = m[sid]; const x = s.signups.find(y => y.id === xid);
+      if (!x) throw new Error("Sign-up not found");
+      if (act === "approve") x.status = "approved";
+      if (act === "deny") x.status = "denied";
+      if (act === "remove") s.signups = s.signups.filter(y => y.id !== xid);
+      promote(s);
+      return m;
+    });
+    toast({ approve:"Approved", deny:"Denied — next on waitlist moved up", remove:"Removed" }[act]);
+  } catch (e) { toast(e.message); }
+}
+
+/* Move */
+let moving = null;
+function openMove(sid, xid){
+  const s = shifts.find(x => x.id === sid); const x = s.signups.find(y => y.id === xid);
+  moving = { sid, xid };
+  $("#mvSub").textContent = `${x.name} — currently ${s.role} (${fmt(s.start)}–${fmt(s.end)})`;
+  $("#mvTo").innerHTML = sortShifts(shifts).filter(o => o.id !== sid).map(o => {
+    const { left, wait } = info(o);
+    return `<option value="${o.id}">${esc(o.role)} · ${fmt(o.start)}–${fmt(o.end)} · ${left ? left + " left" : "full (" + wait.length + " waiting)"}</option>`;
+  }).join("");
+  $("#mvErr").textContent = "";
+  open("#moveModal");
+}
+$("#mvGo").onclick = async () => {
+  const to = $("#mvTo").value; const { sid, xid } = moving;
+  try {
+    let landed;
+    await store.update([sid, to], m => {
+      const a = m[sid], b = m[to];
+      const x = a.signups.find(y => y.id === xid); if (!x) throw new Error("Sign-up not found");
+      if (b.signups.some(y => y.email === x.email && y.status !== "denied")) throw new Error("They're already on that shift.");
+      a.signups = a.signups.filter(y => y.id !== xid);
+      const keep = x.status === "approved";
+      landed = info(b).left > 0 ? (keep ? "approved" : "pending") : "waitlist";
+      b.signups.push({ ...x, status: landed, ts: Date.now(), promoted: false });
+      promote(a);
+      return m;
+    });
+    close($("#mvGo"));
+    toast(landed === "waitlist" ? "Moved — that shift is full, so they're on its waitlist" : "Moved");
+  } catch (e) { $("#mvErr").textContent = e.message; }
+};
+
+/* Edit / add shift */
+let editing = null;
+function openEdit(id){
+  editing = id;
+  const s = id ? shifts.find(x => x.id === id) : { role:"", location:"", date:"2026-12-12", start:"09:00", end:"10:00", capacity:2, waitlistMax:DEFAULT_WAITLIST, closed:false };
+  $("#edTitle").textContent = id ? "Edit shift" : "Add shift";
+  $("#edRole").value = s.role; $("#edLoc").value = s.location; $("#edDate").value = s.date;
+  $("#edStart").value = s.start; $("#edEnd").value = s.end;
+  $("#edCap").value = s.capacity; $("#edWait").value = s.waitlistMax ?? DEFAULT_WAITLIST;
+  $("#edClosed").value = s.closed ? "yes" : "no";
+  $("#edDelete").classList.toggle("hidden", !id);
+  $("#edErr").textContent = "";
+  open("#editModal");
+}
+$("#addShiftBtn").onclick = () => openEdit(null);
+$("#edSave").onclick = async () => {
+  const v = {
+    role: $("#edRole").value.trim(), location: $("#edLoc").value.trim(), date: $("#edDate").value,
+    start: $("#edStart").value, end: $("#edEnd").value,
+    capacity: parseInt($("#edCap").value, 10), waitlistMax: parseInt($("#edWait").value, 10),
+    closed: $("#edClosed").value === "yes",
+  };
+  const err = $("#edErr");
+  if (!v.role || !v.location || !v.date || !v.start || !v.end) return err.textContent = "Fill in every field.";
+  if (toMin(v.end) <= toMin(v.start)) return err.textContent = "End time must be after the start time.";
+  if (!(v.capacity >= 1)) return err.textContent = "Spots must be at least 1.";
+  if (!(v.waitlistMax >= 0)) return err.textContent = "Waitlist size can't be negative.";
+  try {
+    if (editing) {
+      await store.update([editing], m => { Object.assign(m[editing], v); promote(m[editing]); return m; });
+    } else {
+      const id = "s" + uid();
+      const fn = m => { m[id] = { id, order: Date.now(), signups: [], ...v }; return m; };
+      fn.allowCreate = true;
+      await store.update([id], fn);
+    }
+    close($("#edSave")); toast("Shift saved");
+  } catch (e) { err.textContent = e.message; }
+};
+$("#edDelete").onclick = async () => {
+  const s = shifts.find(x => x.id === editing);
+  if (!confirm(`Delete "${s.role}" (${fmt(s.start)}–${fmt(s.end)})${s.signups.length ? ` and its ${s.signups.length} sign-up(s)` : ""}? This can't be undone.`)) return;
+  await store.remove(editing); close($("#edDelete")); toast("Shift deleted");
+};
+
+/* Export */
+$("#exportBtn").onclick = () => {
+  const rows = [["Date","Start","End","Role","Location","Name","Email","Status","Signed up at"]];
+  sortShifts(shifts).forEach(s => s.signups.forEach(x => rows.push([s.date, s.start, s.end, s.role, s.location, x.name, x.email, LABEL[x.status], new Date(x.ts).toLocaleString("en-GB")])));
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type:"text/csv" }));
+  a.download = "Candidate-Week-2026-27-signups.csv"; a.click();
+};
+
+/* ======================= Tabs & boot ======================= */
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
+  ["shifts","mine","admin"].forEach(v => $("#view-" + v).classList.toggle("hidden", v !== t.dataset.view));
+});
+
+(async () => {
+  try {
+    store = FIREBASE_CONFIG ? await firebaseBackend(FIREBASE_CONFIG) : localBackend();
+  } catch (e) {
+    console.error(e);
+    $("#shiftList").innerHTML = `<p class="empty">Couldn't connect to the database. Check the Firebase settings.</p>`;
+    return;
+  }
+  if (!FIREBASE_CONFIG) $("#demoBanner").classList.remove("hidden");
+  store.subscribe(list => {
+    shifts = list.map(s => ({ ...s, signups: s.signups || [] }));
+    renderShifts(); renderAdmin();
+    if ($("#mineEmail").value) renderMine();
+  });
+})();
+</script>
+</body>
+</html>
