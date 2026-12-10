@@ -34,6 +34,7 @@
   .tab:not(.active):hover{background:var(--violet-tint);color:var(--violet)}
 
   .banner{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:var(--amber-bg);color:#6b4100;font-size:14px}
+  .day{margin:28px 0 4px;font-size:20px;color:var(--violet);border-bottom:2px solid var(--violet-light);padding-bottom:6px}
   .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:22px 0 6px;font-size:13px;color:var(--muted)}
 
   /* Shift cards */
@@ -132,7 +133,7 @@
     <div class="eyebrow">NYU Abu Dhabi · Volunteers · CW1</div>
     <h1>Candidate Week 2026–27</h1>
     <div class="meta">
-      <span>📅 Saturday, 12 December 2026</span>
+      <span>📅 Saturday 12 &amp; Sunday 13 December 2026</span>
       <span>👤 Organiser: Hanan Abed</span>
     </div>
     <p class="intro">Pick a shift below. When a shift is full you can join its waitlist (up to 5 people) — if a spot opens, the first person on the waitlist moves up automatically. Every sign-up is confirmed by an admin.</p>
@@ -300,12 +301,16 @@ const DEFAULT_WAITLIST = 5;
 const DEFAULT_SHIFTS = [
   { id:"s1", order:1, date:"2026-12-12", start:"08:00", end:"08:45", location:"A6, Welcome Center, C2", role:"Morning Greeting", capacity:13 },
   { id:"s2", order:2, date:"2026-12-12", start:"09:35", end:"11:00", location:"West Forum", role:"Mic Runners", capacity:2 },
-  { id:"s3", order:3, date:"2026-12-12", start:"13:15", end:"14:00", location:"Outside of A5", role:"Wayfinding", capacity:2 },
+  { id:"s3", order:3, date:"2026-12-12", start:"13:15", end:"14:00", location:"Outside of A5", role:"Wayfinding", capacity:4 },
   { id:"s4", order:4, date:"2026-12-12", start:"14:00", end:"15:15", location:"A2, A3, A4", role:"Wayfinding/Floaters", capacity:3 },
   { id:"s5", order:5, date:"2026-12-12", start:"14:15", end:"15:45", location:"A5", role:"Interview support: Round 1", capacity:6 },
-  { id:"s6", order:6, date:"2026-12-12", start:"15:30", end:"17:00", location:"A5", role:"Interview support: Round 1", capacity:6 },
+  { id:"s6", order:6, date:"2026-12-12", start:"15:30", end:"17:00", location:"A5", role:"Interview Support Round 2", capacity:6 },
   { id:"s7", order:7, date:"2026-12-12", start:"16:00", end:"17:15", location:"A2, A3, A4", role:"Wayfinding/Floaters", capacity:3 },
   { id:"s8", order:8, date:"2026-12-12", start:"19:00", end:"19:30", location:"C2, W010", role:"Luggage Room/Checkout", capacity:2 },
+  { id:"u1", order:11, date:"2026-12-13", start:"09:30", end:"10:15", location:"A6, Welcome Center, C2 luggage room", role:"Morning Greeting", capacity:13 },
+  { id:"u2", order:12, date:"2026-12-13", start:"11:45", end:"14:00", location:"Start in Sexton Square, then in CC rooms", role:"Compass Collective Support", capacity:14 },
+  { id:"u3", order:13, date:"2026-12-13", start:"14:00", end:"15:30", location:"Sexton Square", role:"Resource Fair (Wayfinding, mingling)", capacity:6 },
+  { id:"u4", order:14, date:"2026-12-13", start:"18:15", end:"20:00", location:"C2", role:"Candidate Check-out and Departures", capacity:4 },
 ].map(s => ({ ...s, waitlistMax: DEFAULT_WAITLIST, closed: false, signups: [] }));
 
 /* ======================= Storage layer ======================= */
@@ -416,7 +421,10 @@ try { isAdmin = sessionStorage.getItem("cw-admin") === "1"; } catch { isAdmin = 
 function renderShifts(){
   const list = sortShifts(shifts);
   if (!list.length) { $("#shiftList").innerHTML = `<p class="empty">No shifts yet.</p>`; return; }
+  let lastDay = "";
   $("#shiftList").innerHTML = list.map(s => {
+    const dayHead = s.date !== lastDay ? `<h2 class="day">${new Date(s.date + "T12:00:00").toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" })}</h2>` : "";
+    lastDay = s.date;
     const { active, wait, left, state } = info(s);
     const pct = Math.min(100, Math.round(active.length / s.capacity * 100));
     const wmax = s.waitlistMax ?? DEFAULT_WAITLIST;
@@ -426,7 +434,7 @@ function renderShifts(){
     const btn = state === "open" ? `<button class="btn" data-signup="${s.id}">Sign up</button>`
               : state === "wait" ? `<button class="btn warn" data-signup="${s.id}">Join waitlist</button>`
               : `<button class="btn" disabled>Full</button>`;
-    return `<article class="shift">
+    return dayHead + `<article class="shift">
       <div class="time">${fmt(s.start)} – ${fmt(s.end)}<small>${fmtDate(s.date)}</small></div>
       <div>
         <p class="role">${esc(s.role)}</p>
