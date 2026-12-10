@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Candidate Week 2026–27 · Volunteer Sign-Up · NYU Abu Dhabi</title>
+<title>Candidate Weekend 2026–27 · Volunteer Sign-Up · NYU Abu Dhabi</title>
 <style>
   :root{
     --violet:#57068c; --violet-dark:#3d0563; --violet-mid:#7b2cb3; --violet-light:#eee3f7; --violet-tint:#f7f2fb;
@@ -131,7 +131,7 @@
 <header>
   <div class="wrap">
     <div class="eyebrow">NYU Abu Dhabi · Volunteers · CW1</div>
-    <h1>Candidate Week 2026–27</h1>
+    <h1>Candidate Weekend 2026–27</h1>
     <div class="meta">
       <span>📅 Saturday 12 &amp; Sunday 13 December 2026</span>
       <span>👤 Organiser: Hanan Abed</span>
@@ -203,7 +203,7 @@
   </section>
 </main>
 
-<footer>Candidate Week 2026–27 Volunteer Sign-Up · NYU Abu Dhabi</footer>
+<footer>Candidate Weekend 2026–27 Volunteer Sign-Up · NYU Abu Dhabi</footer>
 
 <!-- Sign-up modal -->
 <div class="overlay" id="signupModal">
@@ -674,7 +674,7 @@ $("#exportBtn").onclick = () => {
   const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], { type:"text/csv" }));
-  a.download = "Candidate-Week-2026-27-signups.csv"; a.click();
+  a.download = "Candidate-Weekend-2026-27-signups.csv"; a.click();
 };
 
 /* ======================= Tabs & boot ======================= */
