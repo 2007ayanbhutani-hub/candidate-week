@@ -341,7 +341,11 @@ function localBackend(){
       Object.entries(out).forEach(([id, s]) => { all[id] = s; });
       write(all);
     },
-    async remove(id){ const all = read(); delete all[id]; write(all); }
+    async remove(id){ const all = read(); delete all[id]; write(all); },
+    async adminLogin(code){ return (await sha256(code)) === ADMIN_HASH; },
+    async checkAdmin(){ return false; },
+    async logout(){},
+    log(){}
   };
 }
 
@@ -349,9 +353,12 @@ async function firebaseBackend(config){
   const V = "10.12.2";
   const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
   const fs = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  const au = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
   const app = initializeApp(config);
   const db = fs.getFirestore(app);
+  const auth = au.getAuth(app);
   const col = fs.collection(db, "shifts");
+  const adminRef = () => fs.doc(db, "admins", auth.currentUser.uid);
   // Shifts are created by admins only. The page never writes default shifts,
   // so a slow or offline connection can't overwrite anyone's sign-ups.
   return {
@@ -369,7 +376,24 @@ async function firebaseBackend(config){
         Object.entries(out).forEach(([id, s]) => tx.set(fs.doc(db, "shifts", id), s));
       });
     },
-    async remove(id){ await fs.deleteDoc(fs.doc(db, "shifts", id)); }
+    async remove(id){ await fs.deleteDoc(fs.doc(db, "shifts", id)); },
+    // The admin code is checked by the database rules, not by this page.
+    async adminLogin(code){
+      if (!auth.currentUser) await au.signInAnonymously(auth);
+      const ex = await fs.getDoc(adminRef()).catch(() => null);
+      if (ex && ex.exists()) return true;
+      try { await fs.setDoc(adminRef(), { code, at: Date.now() }); return true; }
+      catch (e) { if (e.code === "permission-denied") return false; throw e; }
+    },
+    async checkAdmin(){
+      await auth.authStateReady();
+      if (!auth.currentUser) return false;
+      const ex = await fs.getDoc(adminRef()).catch(() => null);
+      return !!(ex && ex.exists());
+    },
+    async logout(){ await au.signOut(auth); },
+    // Permanent backup: every sign-up and admin action is copied to a log nobody can edit or delete.
+    log(entry){ fs.addDoc(fs.collection(db, "log"), { ...entry, ts: Date.now() }).catch(e => console.warn("log failed", e)); }
   };
 }
 
@@ -412,7 +436,6 @@ document.querySelectorAll(".overlay").forEach(o => o.addEventListener("click", e
 /* ======================= State ======================= */
 let store, shifts = [];
 let isAdmin = false;
-try { isAdmin = sessionStorage.getItem("cw-admin") === "1"; } catch { isAdmin = false; }
 
 /* ======================= Public view ======================= */
 function renderShifts(){
@@ -487,6 +510,7 @@ $("#suGo").onclick = async () => {
       s.signups.push({ id: uid(), name, email, status: result, ts: Date.now() });
       return m;
     });
+    store.log({ action: "signup", shiftId: signupFor, name, email, status: result });
     try { localStorage.setItem("cw-name", name); localStorage.setItem("cw-email", email); } catch {}
     close($("#suGo"));
     toast(result === "pending" ? "Signed up! An admin will approve your shift." : "You're on the waitlist. You'll move up if a spot opens.");
@@ -516,13 +540,16 @@ $("#mineEmail").addEventListener("keydown", e => { if (e.key === "Enter") render
 async function sha256(t){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join(""); }
 
 $("#adminBtn").onclick = async () => {
-  if (await sha256($("#adminCode").value.trim()) === ADMIN_HASH) {
-    isAdmin = true; try { sessionStorage.setItem("cw-admin","1"); } catch {}
-    $("#adminCode").value = ""; $("#adminErr").textContent = ""; renderAdmin(); toast("Admin unlocked");
-  } else $("#adminErr").textContent = "Wrong code.";
+  $("#adminBtn").disabled = true; $("#adminErr").textContent = "";
+  try {
+    if (await store.adminLogin($("#adminCode").value.trim())) {
+      isAdmin = true; $("#adminCode").value = ""; renderAdmin(); toast("Admin unlocked");
+    } else $("#adminErr").textContent = "Wrong code.";
+  } catch (e) { $("#adminErr").textContent = "Couldn't check the code. Try again."; console.error(e); }
+  $("#adminBtn").disabled = false;
 };
 $("#adminCode").addEventListener("keydown", e => { if (e.key === "Enter") $("#adminBtn").click(); });
-$("#logoutBtn").onclick = () => { isAdmin = false; try { sessionStorage.removeItem("cw-admin"); } catch {} renderAdmin(); };
+$("#logoutBtn").onclick = async () => { isAdmin = false; try { await store.logout(); } catch {} renderAdmin(); };
 
 function renderAdmin(){
   $("#adminLogin").classList.toggle("hidden", isAdmin);
@@ -542,7 +569,8 @@ function renderAdmin(){
     const order = { pending:0, approved:1, waitlist:2, denied:3 };
     const rows = [...s.signups].sort((a,b) => order[a.status] - order[b.status] || a.ts - b.ts).map(x => {
       const pos = x.status === "waitlist" ? ` #${wait.findIndex(w => w.id === x.id) + 1}` : "";
-      const acts = [
+      // Approved sign-ups are final: they can't be denied, moved or removed.
+      const acts = x.status === "approved" ? [`<span class="loc">Confirmed</span>`] : [
         x.status !== "approved" && x.status !== "waitlist" ? `<button class="btn small ok" data-act="approve" data-s="${s.id}" data-x="${x.id}">Approve</button>` : "",
         x.status === "waitlist" ? `<button class="btn small ok" data-act="approve" data-s="${s.id}" data-x="${x.id}" title="Approve even though it goes over the spot count">Approve anyway</button>` : "",
         x.status !== "denied" ? `<button class="btn small no" data-act="deny" data-s="${s.id}" data-x="${x.id}">Deny</button>` : "",
@@ -573,15 +601,19 @@ async function adminAct(act, sid, xid){
   if (act === "move") return openMove(sid, xid);
   if (act === "remove" && !confirm("Remove this person from the shift completely?")) return;
   try {
+    let who = {};
     await store.update([sid], m => {
       const s = m[sid]; const x = s.signups.find(y => y.id === xid);
       if (!x) throw new Error("Sign-up not found");
+      who = { name: x.name, email: x.email };
+      if (x.status === "approved") throw new Error("Approved sign-ups can't be changed.");
       if (act === "approve") x.status = "approved";
       if (act === "deny") x.status = "denied";
       if (act === "remove") s.signups = s.signups.filter(y => y.id !== xid);
       promote(s);
       return m;
     });
+    store.log({ action: act, shiftId: sid, ...who });
     toast({ approve:"Approved", deny:"Denied — next on waitlist moved up", remove:"Removed" }[act]);
   } catch (e) { toast(e.message); }
 }
@@ -606,6 +638,7 @@ $("#mvGo").onclick = async () => {
     await store.update([sid, to], m => {
       const a = m[sid], b = m[to];
       const x = a.signups.find(y => y.id === xid); if (!x) throw new Error("Sign-up not found");
+      if (x.status === "approved") throw new Error("Approved sign-ups can't be moved.");
       if (b.signups.some(y => y.email === x.email && y.status !== "denied")) throw new Error("They're already on that shift.");
       a.signups = a.signups.filter(y => y.id !== xid);
       const keep = x.status === "approved";
@@ -614,6 +647,8 @@ $("#mvGo").onclick = async () => {
       promote(a);
       return m;
     });
+    const mv = shifts.find(s => s.id === sid)?.signups.find(y => y.id === xid) || {};
+    store.log({ action: "move", shiftId: sid, to, name: mv.name || "", email: mv.email || "", status: landed });
     close($("#mvGo"));
     toast(landed === "waitlist" ? "Moved — that shift is full, so they're on its waitlist" : "Moved");
   } catch (e) { $("#mvErr").textContent = e.message; }
@@ -649,11 +684,13 @@ $("#edSave").onclick = async () => {
   try {
     if (editing) {
       await store.update([editing], m => { Object.assign(m[editing], v); promote(m[editing]); return m; });
+      store.log({ action: "edit-shift", shiftId: editing, ...v });
     } else {
       const id = "s" + uid();
       const fn = m => { m[id] = { id, order: Date.now(), signups: [], ...v }; return m; };
       fn.allowCreate = true;
       await store.update([id], fn);
+      store.log({ action: "add-shift", shiftId: id, ...v });
     }
     close($("#edSave")); toast("Shift saved");
   } catch (e) { err.textContent = e.message; }
@@ -662,7 +699,7 @@ $("#edDelete").onclick = async () => {
   const s = shifts.find(x => x.id === editing);
   if (s.signups.length) { $("#edErr").textContent = "Remove or move the volunteers on this shift before deleting it."; return; }
   if (!confirm(`Delete "${s.role}" (${fmt(s.start)}–${fmt(s.end)})${s.signups.length ? ` and its ${s.signups.length} sign-up(s)` : ""}? This can't be undone.`)) return;
-  try { await store.remove(editing); close($("#edDelete")); toast("Shift deleted"); }
+  try { await store.remove(editing); store.log({ action: "delete-shift", shiftId: editing, role: s.role }); close($("#edDelete")); toast("Shift deleted"); }
   catch (e) { $("#edErr").textContent = e.message; }
 };
 
@@ -691,6 +728,7 @@ document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
     return;
   }
   if (!FIREBASE_CONFIG) $("#demoBanner").classList.remove("hidden");
+  store.checkAdmin().then(a => { isAdmin = a; renderAdmin(); }).catch(() => {});
   store.subscribe(list => {
     shifts = list.map(s => ({ ...s, signups: s.signups || [] }));
     renderShifts(); renderAdmin();
