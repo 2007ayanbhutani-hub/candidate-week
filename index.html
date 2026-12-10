@@ -352,11 +352,8 @@ async function firebaseBackend(config){
   const app = initializeApp(config);
   const db = fs.getFirestore(app);
   const col = fs.collection(db, "shifts");
-  // Seed the CW1 shifts the first time (fixed ids, so this is safe to repeat).
-  const snap = await fs.getDocs(col);
-  if (snap.empty) {
-    await Promise.all(DEFAULT_SHIFTS.map(s => fs.setDoc(fs.doc(db, "shifts", s.id), s)));
-  }
+  // Shifts are created by admins only. The page never writes default shifts,
+  // so a slow or offline connection can't overwrite anyone's sign-ups.
   return {
     subscribe(cb){ fs.onSnapshot(col, qs => cb(qs.docs.map(d => ({ ...d.data(), id: d.id })))); },
     async update(ids, fn){
@@ -663,8 +660,10 @@ $("#edSave").onclick = async () => {
 };
 $("#edDelete").onclick = async () => {
   const s = shifts.find(x => x.id === editing);
+  if (s.signups.length) { $("#edErr").textContent = "Remove or move the volunteers on this shift before deleting it."; return; }
   if (!confirm(`Delete "${s.role}" (${fmt(s.start)}–${fmt(s.end)})${s.signups.length ? ` and its ${s.signups.length} sign-up(s)` : ""}? This can't be undone.`)) return;
-  await store.remove(editing); close($("#edDelete")); toast("Shift deleted");
+  try { await store.remove(editing); close($("#edDelete")); toast("Shift deleted"); }
+  catch (e) { $("#edErr").textContent = e.message; }
 };
 
 /* Export */
