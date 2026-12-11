@@ -569,8 +569,11 @@ function renderAdmin(){
     const order = { pending:0, approved:1, waitlist:2, denied:3 };
     const rows = [...s.signups].sort((a,b) => order[a.status] - order[b.status] || a.ts - b.ts).map(x => {
       const pos = x.status === "waitlist" ? ` #${wait.findIndex(w => w.id === x.id) + 1}` : "";
-      // Approved sign-ups are final: they can't be denied, moved or removed.
-      const acts = x.status === "approved" ? [`<span class="loc">Confirmed</span>`] : [
+      // Approved sign-ups can't be denied, but an admin can still move or remove them.
+      const acts = x.status === "approved" ? [
+        `<button class="btn small ghost" data-act="move" data-s="${s.id}" data-x="${x.id}">Move</button>`,
+        `<button class="btn small no" data-act="remove" data-s="${s.id}" data-x="${x.id}">Remove</button>`,
+      ] : [
         x.status !== "approved" && x.status !== "waitlist" ? `<button class="btn small ok" data-act="approve" data-s="${s.id}" data-x="${x.id}">Approve</button>` : "",
         x.status === "waitlist" ? `<button class="btn small ok" data-act="approve" data-s="${s.id}" data-x="${x.id}" title="Approve even though it goes over the spot count">Approve anyway</button>` : "",
         x.status !== "denied" ? `<button class="btn small no" data-act="deny" data-s="${s.id}" data-x="${x.id}">Deny</button>` : "",
@@ -606,7 +609,7 @@ async function adminAct(act, sid, xid){
       const s = m[sid]; const x = s.signups.find(y => y.id === xid);
       if (!x) throw new Error("Sign-up not found");
       who = { name: x.name, email: x.email };
-      if (x.status === "approved") throw new Error("Approved sign-ups can't be changed.");
+      if (x.status === "approved" && act !== "remove") throw new Error("This sign-up is already approved.");
       if (act === "approve") x.status = "approved";
       if (act === "deny") x.status = "denied";
       if (act === "remove") s.signups = s.signups.filter(y => y.id !== xid);
@@ -638,7 +641,6 @@ $("#mvGo").onclick = async () => {
     await store.update([sid, to], m => {
       const a = m[sid], b = m[to];
       const x = a.signups.find(y => y.id === xid); if (!x) throw new Error("Sign-up not found");
-      if (x.status === "approved") throw new Error("Approved sign-ups can't be moved.");
       if (b.signups.some(y => y.email === x.email && y.status !== "denied")) throw new Error("They're already on that shift.");
       a.signups = a.signups.filter(y => y.id !== xid);
       const keep = x.status === "approved";
